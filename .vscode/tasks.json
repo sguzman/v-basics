@@ -2,10 +2,10 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run current V file",
+      "label": "Run V project",
       "type": "process",
       "command": "v",
-      "args": ["run", "${file}"],
+      "args": ["run", "src"],
       "options": { "cwd": "${workspaceFolder}" },
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": []
@@ -44,10 +44,21 @@
       "problemMatcher": []
     },
     {
-      "label": "Build debug binary",
-      "type": "shell",
-      "command": "mkdir -p build && v -g -o build/debug-target src",
+      "label": "Prepare debug output directory",
+      "type": "process",
+      "command": "mkdir",
+      "args": ["-p", "build"],
       "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build debug binary",
+      "type": "process",
+      "command": "v",
+      "args": ["-g", "-o", "build/debug-target", "src"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Prepare debug output directory",
+      "dependsOrder": "sequence",
       "problemMatcher": []
     }
   ]

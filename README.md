@@ -21,6 +21,8 @@ Launch RSCode with the isolated V profile on this repo:
 nix run .#rscode-v -- .
 ```
 
+In RSCode, `Ctrl+Shift+B` runs `v run src`. The editor's **Run Code** action runs the directory containing the active `.v` file, so sibling V files are compiled together.
+
 (`nix run .#rscode -- .` is provided as an alias.)
 
 Use the profile on **any** V project directory:
@@ -41,6 +43,7 @@ nix build .#rscode-v
 
 - **State directory:** `${XDG_STATE_HOME:-$HOME/.local/state}/rscode/v` (separate from `~/.local/state/rscode/python`)
 - **Settings:** Immutable Nix store file symlinked to `User/settings.json`. Existing user-managed files or non-Nix symlinks are never overwritten.
+- **Integrated terminal:** Uses the profile's packaged Bash, so terminals and shell tasks do not depend on the host's default shell being available.
 - **Extensions:** Immutable Nix store directory passed via `--extensions-dir`. Add or update extensions in `profiles/rscode/v.nix` and rebuild.
 - **NVIDIA / Vulkan cache:** Shared across RSCode profiles at `${XDG_STATE_HOME:-$HOME/.local/state}/rscode/graphics/nvidia`. The launcher checks for and reuses any already-rooted `nixVulkanNvidia-<version>` wrapper before inspecting the Nix store or downloading anything, so switching between Python and V profiles never re-downloads NVIDIA utilities.
   - Set `RSCODE_GPU_WRAPPER=auto|nvidia|mesa|none` to override wrapper selection (default: `auto`).

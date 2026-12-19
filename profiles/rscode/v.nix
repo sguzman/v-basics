@@ -66,6 +66,15 @@ let
     };
     "nix.enableLanguageServer" = true;
     "nix.serverPath" = "${pkgs.nixd}/bin/nixd";
+    # The host's default shell may not exist inside the isolated profile.
+    # Pin the integrated terminal and shell tasks to a shell shipped here.
+    "terminal.integrated.profiles.linux" = {
+      "Nix Bash" = {
+        path = "${pkgs.bashInteractive}/bin/bash";
+        args = [ "--noprofile" "--norc" ];
+      };
+    };
+    "terminal.integrated.defaultProfile.linux" = "Nix Bash";
     "alejandra.program" = "${pkgs.alejandra}/bin/alejandra";
     "v.executablePath" = "${pkgs.vlang}/bin/v";
     "v.vls.enable" = true;
@@ -74,7 +83,8 @@ let
     "v.vls.inlayHints.enabled" = true;
     "v.vls.coverage.enabled" = true;
     "code-runner.executorMap" = {
-      "v" = "${pkgs.vlang}/bin/v run";
+      # Run the whole module directory so sibling .v files are included.
+      "v" = "${pkgs.vlang}/bin/v run $dir";
     };
     "[v]" = {
       "editor.defaultFormatter" = "vlanguage.vscode-vlang";
@@ -86,6 +96,7 @@ let
   launcher = pkgs.writeShellApplication {
     name = "rscode-v";
     runtimeInputs = [
+      pkgs.bashInteractive
       pkgs.coreutils
       pkgs.jq
       pkgs.util-linux
