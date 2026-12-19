@@ -55,6 +55,7 @@ let
   settings = pkgs.writeText "rscode-v-settings.json" (builtins.toJSON {
     "workbench.iconTheme" = "vscode-icons";
     "editor.minimap.enabled" = false;
+    "editor.inlayHints.enabled" = "on";
     "editor.mouseWheelZoom" = true;
     "extensions.autoUpdate" = false;
     "extensions.autoCheckUpdates" = false;

@@ -82,6 +82,7 @@ V language extensions:
 - `v.vls.command` → Nix-built `vls` (`0.0.2-unstable-2026-07-26`)
 - `v.vls.diagnostics` → `true`
 - `v.vls.inlayHints.enabled` → `true`
+- `editor.inlayHints.enabled` → `on`
 - `v.vls.coverage.enabled` → `true`
 - `code-runner.executorMap.v` → Nix-wrapped `v run`
 - `[v]` → format on save with `vlanguage.vscode-vlang`, hard tabs (`insertSpaces: false`, `tabSize: 4`)
