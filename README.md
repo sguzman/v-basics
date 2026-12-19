@@ -67,7 +67,7 @@ V language extensions:
 - `vadimcn.vscode-lldb` (`1.12.2` from nixpkgs — CodeLLDB native debugger; press `F5` with the included launch config to compile with `v -g` and debug)
 
 > **Why `vscode-vlang` + `vls` instead of `v-analyzer`?**
-> Upstream `vlang/v-analyzer` is archived. `vlang/vscode-vlang` and `vlang/vls` are actively maintained; `packages/vls.nix` builds the latest `vls` commit compatible with nixpkgs `vlang 0.5.2` (`0.0.2-unstable-2026-07-26`, before `vls` moved to post-0.5.2 `json2`/`v.pref` APIs) and wraps it with `VLS_V_COMMAND` pointing to the wrapped `v` compiler.
+> Upstream `vlang/v-analyzer` is archived. `vlang/vscode-vlang` and `vlang/vls` are actively maintained; `packages/vls.nix` builds the latest `vls` commit compatible with nixpkgs `vlang 0.5.2` (`0.0.2-unstable-2026-07-26`, before `vls` moved to post-0.5.2 `json2`/`v.pref` APIs), patches its stdio reader so initialize requests are answered while the editor pipe remains open, and wraps it with `VLS_V_COMMAND` pointing to the wrapped `v` compiler.
 
 > **Inline diagnostics:**
 > `vscode-vlang 0.2.1` relies on VLS diagnostics without its own built-in Error Lens, so `usernamehw.errorlens` renders inline diagnostics cleanly across V, Nix, and TOML.

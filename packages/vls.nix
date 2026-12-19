@@ -13,6 +13,14 @@ pkgs.stdenv.mkDerivation {
 
   nativeBuildInputs = [ vlang pkgs.makeWrapper ];
 
+  postPatch = ''
+    cp ${./vls-stdin-reader.v} stdin_reader.v
+    substituteInPlace main.v \
+      --replace-fail \
+      'io.new_buffered_reader(reader: os.stdin(), cap: transport_buffer_cap)' \
+      'io.new_buffered_reader(reader: StdinPipeReader{}, cap: transport_buffer_cap)'
+  '';
+
   buildPhase = ''
     runHook preBuild
     export HOME="$(mktemp -d)"

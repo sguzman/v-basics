@@ -177,6 +177,18 @@ let
     mkdir -p "$TMPDIR/home"
     export HOME="$TMPDIR/home"
     ${pkgs.vlang}/bin/v version
+    # Verify VLS accepts an LSP initialize frame and returns capabilities.
+    HOME="$TMPDIR/vls-home" XDG_CACHE_HOME="$TMPDIR/vls-cache" python3 - <<'PY'
+import json, subprocess
+
+message = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"capabilities": {}}}
+body = json.dumps(message).encode("utf-8")
+frame = f"Content-Length: {len(body)}\r\n\r\n".encode("ascii") + body
+proc = subprocess.run(["${vls}/bin/vls"], input=frame, capture_output=True, timeout=10)
+assert proc.returncode == 0, proc.stderr.decode(errors="replace")
+response = proc.stdout.decode("utf-8")
+assert '"capabilities"' in response and '"id":1' in response, response
+PY
     # Exercise RSCode's real CLI extension scanner without starting a GUI.
     ELECTRON_RUN_AS_NODE=1 ${rscode}/lib/rscode/rscode /app/out/cli.js \
       --user-data-dir "$TMPDIR/user" --extensions-dir ${extensionDir} \
