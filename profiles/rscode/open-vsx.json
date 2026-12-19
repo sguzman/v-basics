@@ -1,0 +1,38 @@
+{
+  "formulahendry.code-runner": {
+    "publisher": "formulahendry",
+    "name": "code-runner",
+    "version": "0.12.2",
+    "hash": "sha256-mSRq+q/2vt7JYpduos3QfnDd1YuEBmb9z2f+IeNRPb4="
+  },
+  "bbenoist.nix": {
+    "publisher": "bbenoist",
+    "name": "Nix",
+    "version": "1.0.1",
+    "hash": "sha256-KaEd0ek/PtRQQ/jjiXO+sZ0hFqZAhFUE/gbN/NZwQoE="
+  },
+  "jnoortheen.nix-ide": {
+    "publisher": "jnoortheen",
+    "name": "nix-ide",
+    "version": "0.5.13",
+    "hash": "sha256-5Jp4slwIFUmbusTZlOw8tDXLEznkVXS7bzZxmRoitY0="
+  },
+  "tamasfe.even-better-toml": {
+    "publisher": "tamasfe",
+    "name": "even-better-toml",
+    "version": "0.21.2",
+    "hash": "sha256-89xE8cVR7e85ennw+MXbQGbGpUfiELXDzsRAC/FzsAg="
+  },
+  "eamodio.gitlens": {
+    "publisher": "eamodio",
+    "name": "gitlens",
+    "version": "19.5.0",
+    "hash": "sha256-+0EHM8MSZn4i93bk1e7wqlB0p96ECzwwvo7o2GoYIIo="
+  },
+  "usernamehw.errorlens": {
+    "publisher": "usernamehw",
+    "name": "errorlens",
+    "version": "3.30.0",
+    "hash": "sha256-sjYAD1CZi5kiibLTVNy9T8mbZMdYUO68u5hveiEMNPQ="
+  }
+}
