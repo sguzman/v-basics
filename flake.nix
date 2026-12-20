@@ -15,6 +15,9 @@
       vls = import ./packages/vls.nix { inherit pkgs; vlang = pkgs.vlang; };
       vEditor = import ./profiles/rscode/v.nix { inherit pkgs rscode vls; };
       taplo = pkgs.taplo.override { withLsp = true; };
+      exaCompat = pkgs.writeShellScriptBin "exa" ''
+        exec ${pkgs.eza}/bin/eza "$@"
+      '';
 
       devTools = with pkgs; [
         vlang
@@ -29,6 +32,13 @@
         git
         fish
         starship
+        mcfly
+        mcfly-fzf
+        fzf
+        zoxide
+        fd
+        eza
+        exaCompat
         nix-output-monitor
       ];
     in {
@@ -54,8 +64,11 @@
       devShells.${system}.default = pkgs.mkShell {
         packages = devTools;
         shellHook = ''
+          export MCFLY_FUZZY=2
+          export MCFLY_KEY_SCHEME=vim
           if [[ $- == *i* ]]; then
             echo "V playground ready ($(v version))"
+            exec ${pkgs.fish}/bin/fish -i
           fi
         '';
       };

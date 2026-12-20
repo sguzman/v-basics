@@ -10,11 +10,20 @@ Enter the CLI development shell:
 
 ```bash
 nix develop
+```
+
+This opens the packaged Fish shell. From there, run an example with:
+
+```bash
 v version
 v test examples/ring_buffer
 v run examples/ring_buffer
 v run examples/hello_world
 ```
+
+Fish loads your usual home configuration. The dev shell provides Starship, McFly, `mcfly-fzf`, fzf, zoxide, `fd`, and eza (plus an `exa` compatibility command for the config-store alias). McFly uses the fuzzy mode and Vim key scheme from config-store. `nix-output-monitor` is available as `nom` for your Fish `nix` wrapper.
+
+Run a single command without opening Fish with `nix develop --command v version`.
 
 Launch RSCode with the isolated V profile on this repo:
 
