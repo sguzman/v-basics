@@ -4,3 +4,4 @@
 /coverage
 *.out
 /v-basics
+examples/hello_world/hello_world
