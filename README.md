@@ -11,8 +11,9 @@ Enter the CLI development shell:
 ```bash
 nix develop
 v version
-v test src
-v run src
+v test examples/ring_buffer
+v run examples/ring_buffer
+v run examples/hello_world
 ```
 
 Launch RSCode with the isolated V profile on this repo:
@@ -21,7 +22,7 @@ Launch RSCode with the isolated V profile on this repo:
 nix run .#rscode-v -- .
 ```
 
-In RSCode, `Ctrl+Shift+B` runs `v run src`. The editor's **Run Code** action runs the directory containing the active `.v` file, so sibling V files are compiled together.
+Each runnable example lives in its own directory under `examples/`. In RSCode, `Ctrl+Shift+B` runs the example containing the active `.v` file; the Test, Check, Vet, Format, and F5 debug tasks follow that same directory. The editor's **Run Code** action does too.
 
 (`nix run .#rscode -- .` is provided as an alias.)
 
@@ -94,10 +95,11 @@ nix flake check --no-build
 nix build .#checks.x86_64-linux.rscode-v -L
 nix develop . --command bash -euo pipefail -c '
   v version
-  v fmt -verify src
-  v vet -W src
-  v -check src
-  v test src
-  v run src
+  v fmt -verify examples/ring_buffer
+  v vet -W examples/ring_buffer
+  v -check examples/ring_buffer
+  v test examples/ring_buffer
+  v run examples/ring_buffer
+  v run examples/hello_world
 '
 ```

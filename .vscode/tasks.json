@@ -2,19 +2,19 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run V project",
+      "label": "Run current V example",
       "type": "process",
       "command": "v",
-      "args": ["run", "src"],
+      "args": ["run", "${fileDirname}"],
       "options": { "cwd": "${workspaceFolder}" },
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": []
     },
     {
-      "label": "Run workspace tests",
+      "label": "Test current V example",
       "type": "process",
       "command": "v",
-      "args": ["test", "src"],
+      "args": ["test", "${fileDirname}"],
       "options": { "cwd": "${workspaceFolder}" },
       "group": "test",
       "problemMatcher": []
@@ -23,7 +23,7 @@
       "label": "Check V code",
       "type": "process",
       "command": "v",
-      "args": ["-check", "src"],
+      "args": ["-check", "${fileDirname}"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
@@ -31,7 +31,7 @@
       "label": "Vet V code",
       "type": "process",
       "command": "v",
-      "args": ["vet", "-W", "src"],
+      "args": ["vet", "-W", "${fileDirname}"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
@@ -39,7 +39,7 @@
       "label": "Verify V formatting",
       "type": "process",
       "command": "v",
-      "args": ["fmt", "-verify", "src"],
+      "args": ["fmt", "-verify", "${fileDirname}"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
@@ -55,7 +55,7 @@
       "label": "Build debug binary",
       "type": "process",
       "command": "v",
-      "args": ["-g", "-o", "build/debug-target", "src"],
+      "args": ["-g", "-o", "build/debug-target", "${fileDirname}"],
       "options": { "cwd": "${workspaceFolder}" },
       "dependsOn": "Prepare debug output directory",
       "dependsOrder": "sequence",
